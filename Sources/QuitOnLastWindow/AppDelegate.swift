@@ -66,7 +66,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let settingsItem = NSMenuItem(title: "Settings…", action: #selector(openSettings), keyEquivalent: ",")
         settingsItem.target = self
         menu.addItem(settingsItem)
-        menu.addItem(NSMenuItem(title: "Quit LastWindowQuit", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
+        menu.addItem(NSMenuItem(title: "Quit QuitOnLastWindow", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
     }
 
     private func frontmostApp() -> NSRunningApplication? {
@@ -91,16 +91,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private func updateIcon() {
         guard let button = statusItem?.button else { return }
         let symbol = settings.isEnabled ? "xmark.rectangle" : "rectangle.dashed"
-        if let image = NSImage(systemSymbolName: symbol, accessibilityDescription: "LastWindowQuit") {
+        if let image = NSImage(systemSymbolName: symbol, accessibilityDescription: "QuitOnLastWindow") {
             image.isTemplate = true
             button.image = image
             button.title = ""
         } else {
             button.image = nil
-            button.title = "LWQ"
+            button.title = "QOLW"
         }
         button.appearsDisabled = !settings.isEnabled
-        button.toolTip = settings.isEnabled ? "LastWindowQuit: on" : "LastWindowQuit: off"
+        button.toolTip = settings.isEnabled ? "QuitOnLastWindow: on" : "QuitOnLastWindow: off"
     }
 
     // MARK: - Settings window
@@ -113,7 +113,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                 backing: .buffered,
                 defer: false
             )
-            window.title = "LastWindowQuit Settings"
+            window.title = "QuitOnLastWindow Settings"
             window.isReleasedWhenClosed = false
             window.contentView = NSHostingView(rootView: SettingsView(settings: settings, permission: permission))
             window.center()

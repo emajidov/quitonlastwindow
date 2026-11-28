@@ -2,19 +2,19 @@
 import PackageDescription
 
 let package = Package(
-    name: "LastWindowQuit",
+    name: "QuitOnLastWindow",
     platforms: [.macOS(.v13)],
     targets: [
-        .target(name: "LastWindowQuitCore", path: "Sources/LastWindowQuitCore"),
+        .target(name: "QuitOnLastWindowCore", path: "Sources/QuitOnLastWindowCore"),
         .executableTarget(
-            name: "LastWindowQuit",
-            dependencies: ["LastWindowQuitCore"],
-            path: "Sources/LastWindowQuit"
+            name: "QuitOnLastWindow",
+            dependencies: ["QuitOnLastWindowCore"],
+            path: "Sources/QuitOnLastWindow"
         ),
         .testTarget(
-            name: "LastWindowQuitCoreTests",
-            dependencies: ["LastWindowQuitCore"],
-            path: "Tests/LastWindowQuitCoreTests"
+            name: "QuitOnLastWindowCoreTests",
+            dependencies: ["QuitOnLastWindowCore"],
+            path: "Tests/QuitOnLastWindowCoreTests"
         ),
     ]
 )

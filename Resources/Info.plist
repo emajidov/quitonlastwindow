@@ -5,15 +5,17 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-	<string>LastWindowQuit</string>
+	<string>QuitOnLastWindow</string>
 	<key>CFBundleExecutable</key>
-	<string>LastWindowQuit</string>
+	<string>QuitOnLastWindow</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
 	<key>CFBundleIdentifier</key>
-	<string>io.github.lastwindowquit.LastWindowQuit</string>
+	<string>io.github.quitonlastwindow.QuitOnLastWindow</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>LastWindowQuit</string>
+	<string>QuitOnLastWindow</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -27,7 +29,7 @@
 	<key>LSUIElement</key>
 	<true/>
 	<key>NSHumanReadableCopyright</key>
-	<string>Quit apps when their last window closes.</string>
+	<string>Copyright © 2026 Elgun Majidov. Apache License 2.0.</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
 </dict>

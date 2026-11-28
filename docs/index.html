@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuitOnLastWindow — Quit Mac Apps When You Close the Last Window (Free, Open Source)</title>
+<meta name="description" content="QuitOnLastWindow is a free, open-source macOS menu bar app that quits an app when you close its last window, just like on Windows and Linux. Safe normal quit, exclusions and no tracking.">
+<meta name="keywords" content="quit app when last window closed mac, close window quits app mac, mac app keeps running after closing window, windows behavior on mac, red close button quit app, auto quit mac apps, quitonlastwindow homebrew, apple could not verify quitonlastwindow is free of malware">
+<meta name="author" content="Elgun Majidov">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://emajidov.github.io/quitonlastwindow/">
+<link rel="icon" href="icon.png" type="image/png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="theme-color" content="#6b5cf9">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QuitOnLastWindow">
+<meta property="og:title" content="QuitOnLastWindow — close the last window, quit the app">
+<meta property="og:description" content="Click the red ✕ on an app's last window and the app quits, like on Windows. Free and open source.">
+<meta property="og:url" content="https://emajidov.github.io/quitonlastwindow/">
+<meta property="og:image" content="https://emajidov.github.io/quitonlastwindow/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="QuitOnLastWindow — close the last window, quit the app">
+<meta name="twitter:description" content="Click the red ✕ on an app's last window and the app quits, like on Windows. Free and open source.">
+<meta name="twitter:image" content="https://emajidov.github.io/quitonlastwindow/og-image.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "QuitOnLastWindow",
+  "description": "Free, open-source macOS menu bar app that quits an app when you close its last window, like on Windows and Linux.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "macOS 13 or later",
+  "url": "https://emajidov.github.io/quitonlastwindow/",
+  "downloadUrl": "https://github.com/emajidov/quitonlastwindow/releases/latest/download/QuitOnLastWindow.dmg",
+  "softwareVersion": "1.0.0",
+  "license": "https://www.apache.org/licenses/LICENSE-2.0",
+  "image": "https://emajidov.github.io/quitonlastwindow/icon.png",
+  "author": { "@type": "Person", "name": "Elgun Majidov", "url": "https://github.com/emajidov" },
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "How do I make Mac apps quit when I close the last window?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Install QuitOnLastWindow and grant it Accessibility access. When you close an app's last window, the app quits, just like on Windows." } },
+    { "@type": "Question", "name": "Will I lose unsaved work?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. QuitOnLastWindow sends a normal quit request, the same as ⌘Q. Apps ask you to save changes and you can cancel. It never force quits." } },
+    { "@type": "Question", "name": "Can I keep some apps running?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Finder, Music, Mail, Messages and Calendar are excluded by default. Exclude any app in Settings or from the menu bar, or switch to Only selected apps mode." } },
+    { "@type": "Question", "name": "Can I install QuitOnLastWindow with Homebrew?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Run brew install --cask emajidov/tap/quitonlastwindow in Terminal. Update it with brew upgrade --cask quitonlastwindow." } },
+    { "@type": "Question", "name": "macOS says “Apple could not verify QuitOnLastWindow is free of malware”. What do I do?",
+      "acceptedAnswer": { "@type": "Answer", "text": "QuitOnLastWindow is free and open source and isn't notarized by Apple, so macOS shows this warning for the downloaded app. Install with Homebrew (brew install --cask emajidov/tap/quitonlastwindow) to avoid it, or open System Settings → Privacy & Security and click Open Anyway, or run xattr -dr com.apple.quarantine /Applications/QuitOnLastWindow.app in Terminal. You only need to do this once." } },
+    { "@type": "Question", "name": "Is QuitOnLastWindow free and private?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. QuitOnLastWindow is free and open source under the Apache 2.0 license. It works offline, collects no data and makes no network connections." } }
+  ]
+}
+</script>
+<style>
+  :root { --fg:#1f2328; --muted:#59636e; --bg:#fff; --card:#f6f8fa; --accent:#5b4ce6; --border:#d1d9e0; }
+  @media (prefers-color-scheme: dark) { :root { --fg:#e6edf3; --muted:#9198a1; --bg:#0d1117; --card:#151b23; --border:#3d444d; --accent:#8f84ff; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font:17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width: 880px; margin: 0 auto; padding: 0 20px 60px; }
+  header { text-align:center; padding: 72px 0 40px; }
+  h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); margin: 0 0 12px; line-height:1.15; }
+  h2 { margin-top: 56px; }
+  .lead { font-size: 1.25rem; color: var(--muted); max-width: 640px; margin: 0 auto 28px; }
+  .btn { display:inline-block; padding: 12px 24px; border-radius: 10px; font-weight:600; text-decoration:none; margin: 6px; }
+  .primary { background: var(--accent); color:#fff; }
+  .secondary { border:1px solid var(--border); color: var(--fg); }
+  .small { font-size: .9rem; color: var(--muted); }
+  .brew { display:inline-flex; align-items:center; gap:10px; margin: 14px 0 4px; padding: 10px 10px 10px 16px; background: var(--card); border:1px solid var(--border); border-radius:10px; max-width:100%; }
+  .brew code { background:none; padding:0; font-size:.95rem; overflow-x:auto; white-space:nowrap; }
+  .brew button { font: inherit; font-size:.85rem; cursor:pointer; border:1px solid var(--border); background: var(--bg); color: var(--fg); border-radius:7px; padding: 4px 10px; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(190px,1fr)); gap:16px; }
+  .card { background: var(--card); border:1px solid var(--border); border-radius:12px; padding: 18px 20px; }
+  .card h3 { margin: 0 0 6px; font-size:1.05rem; }
+  .card p { margin:0; color: var(--muted); }
+  pre { background: var(--card); border:1px solid var(--border); border-radius:10px; padding: 12px 16px; overflow-x:auto; }
+  pre code { padding:0; background:none; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--card); padding: 2px 6px; border-radius: 6px; }
+  details { border-bottom: 1px solid var(--border); padding: 12px 0; }
+  summary { cursor:pointer; font-weight:600; }
+  a { color: var(--accent); }
+  footer { text-align:center; color: var(--muted); font-size:.9rem; padding: 32px 20px; border-top:1px solid var(--border); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="icon.png" alt="QuitOnLastWindow app icon" width="128" height="128">
+    <h1>Close the last window. Quit the app.</h1>
+    <p class="lead"><strong>QuitOnLastWindow</strong> is a free, open-source macOS menu bar app that gives you Windows &amp; Linux behavior: when you close an app's last window, the app quits instead of lingering in the Dock.</p>
+    <a class="btn primary" href="https://github.com/emajidov/quitonlastwindow/releases/latest/download/QuitOnLastWindow.dmg">Download for macOS</a>
+    <a class="btn secondary" href="https://github.com/emajidov/quitonlastwindow">View on GitHub</a>
+    <div><div class="brew" aria-label="Install with Homebrew"><span aria-hidden="true">🍺</span><code id="brew-cmd">brew install --cask emajidov/tap/quitonlastwindow</code><button type="button" id="copy-brew">Copy</button></div></div>
+    <p class="small">macOS 13 Ventura or later · Apple silicon &amp; Intel · Apache 2.0</p>
+  </header>
+
+  <section aria-labelledby="why">
+    <h2 id="why">Why QuitOnLastWindow?</h2>
+    <div class="grid">
+      <div class="card"><h3>Windows-style closing</h3><p>Click the red ✕ on the last window and the app quits. No more forgotten apps eating memory.</p></div>
+      <div class="card"><h3>Never lose work</h3><p>A normal quit, like ⌘Q. Apps still ask to save changes and you can cancel. It never force quits.</p></div>
+      <div class="card"><h3>You decide which apps</h3><p>Exclude apps (Finder, Music, Mail, Messages and Calendar by default) or only quit apps you choose. Add an optional delay.</p></div>
+      <div class="card"><h3>Private &amp; offline</h3><p>No account, no analytics, no network connections. Native Swift, no dependencies.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="install">
+    <h2 id="install">Install</h2>
+    <h3>Option 1: Homebrew (recommended)</h3>
+    <p>If you have <a href="https://brew.sh">Homebrew</a>, run this in Terminal:</p>
+    <pre><code>brew install --cask emajidov/tap/quitonlastwindow</code></pre>
+    <p>Update later with <code>brew upgrade --cask quitonlastwindow</code>. Homebrew installs skip Apple's malware warning; just allow Accessibility (step 3).</p>
+    <h3>Option 2: Download</h3>
+    <ol>
+      <li><a href="https://github.com/emajidov/quitonlastwindow/releases/latest/download/QuitOnLastWindow.dmg">Download <code>QuitOnLastWindow.dmg</code></a>, open it and drag <strong>QuitOnLastWindow</strong> into <strong>Applications</strong>.</li>
+      <li>The first time you open it, macOS says <em>“Apple could not verify QuitOnLastWindow is free of malware”</em>. Open System Settings → Privacy &amp; Security and click <strong>Open Anyway</strong> (<a href="#malware-warning">more options</a>).</li>
+      <li>Click <strong>Grant Access…</strong> and allow <strong>Accessibility</strong> access in System Settings → Privacy &amp; Security → Accessibility.</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="faq">
+    <h2 id="faq">FAQ</h2>
+    <details><summary>How do I make Mac apps quit when I close the last window?</summary><p>Install QuitOnLastWindow and grant it Accessibility access. When you close an app's last window, the app quits, just like on Windows.</p></details>
+    <details><summary>Will I lose unsaved work?</summary><p>No. QuitOnLastWindow sends a normal quit request, the same as ⌘Q. Apps ask you to save changes and you can cancel. It never force quits.</p></details>
+    <details><summary>Can I keep some apps running?</summary><p>Yes. Finder, Music, Mail, Messages and Calendar are excluded by default. Exclude any app in Settings or from the menu bar, or switch to <em>Only selected apps</em> mode.</p></details>
+    <details><summary>Why does an app sometimes stay open?</summary><p>Apps that launch without a window, hidden apps (⌘H), menu-bar-only utilities and excluded apps are left alone. Minimized windows count as open windows.</p></details>
+    <details><summary>Can I install QuitOnLastWindow with Homebrew?</summary><p>Yes. Run <code>brew install --cask emajidov/tap/quitonlastwindow</code> in Terminal. Update it with <code>brew upgrade --cask quitonlastwindow</code>.</p></details>
+    <details id="malware-warning"><summary>macOS says “Apple could not verify QuitOnLastWindow is free of malware”. What do I do?</summary><p>QuitOnLastWindow is free and open source and isn't notarized by Apple (that requires a paid developer account), so macOS shows this warning for the downloaded app. Pick one fix:</p><ul><li>Install with Homebrew: <code>brew install --cask emajidov/tap/quitonlastwindow</code>. The warning won't appear.</li><li>Open <strong>System Settings → Privacy &amp; Security</strong>, scroll down and click <strong>Open Anyway</strong>.</li><li>In Terminal, run <code>xattr -dr com.apple.quarantine /Applications/QuitOnLastWindow.app</code>, then open the app again.</li></ul><p>You only need to do this once per install.</p></details>
+    <details><summary>Is QuitOnLastWindow free and private?</summary><p>Yes. QuitOnLastWindow is free and open source under the Apache 2.0 license. It works offline, collects no data and makes no network connections.</p></details>
+  </section>
+</main>
+<footer>
+  QuitOnLastWindow · © 2026 <a href="https://github.com/emajidov">Elgun Majidov</a> · <a href="https://github.com/emajidov/quitonlastwindow/blob/main/LICENSE">Apache License 2.0</a> · <a href="https://github.com/emajidov/quitonlastwindow/issues">Report an issue</a> · Also by me: <a href="https://emajidov.github.io/keybridge/">KeyBridge</a>
+</footer>
+<script>
+  document.getElementById('copy-brew').addEventListener('click', async (e) => {
+    try { await navigator.clipboard.writeText(document.getElementById('brew-cmd').textContent); e.target.textContent = 'Copied!'; }
+    catch { e.target.textContent = 'Select & copy'; }
+    setTimeout(() => { e.target.textContent = 'Copy'; }, 1500);
+  });
+</script>
+</body>
+</html>

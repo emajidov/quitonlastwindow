@@ -1,6 +1,6 @@
 import AppKit
 import Combine
-import LastWindowQuitCore
+import QuitOnLastWindowCore
 import ServiceManagement
 
 /// User preferences, persisted in UserDefaults.

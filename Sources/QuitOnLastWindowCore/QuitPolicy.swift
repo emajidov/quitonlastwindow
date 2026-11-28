@@ -1,6 +1,6 @@
 import Foundation
 
-/// Which apps LastWindowQuit manages.
+/// Which apps QuitOnLastWindow manages.
 public enum FilterMode: String, Codable, CaseIterable, Sendable {
     /// Every regular app except those in the excluded list.
     case allExceptExcluded

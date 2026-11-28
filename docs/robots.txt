@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://emajidov.github.io/quitonlastwindow/sitemap.xml

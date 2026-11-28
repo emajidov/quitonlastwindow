@@ -1,6 +1,6 @@
 import AppKit
 import ApplicationServices
-import LastWindowQuitCore
+import QuitOnLastWindowCore
 
 /// Watches every running app's windows via the Accessibility API and quits an app when its last window closes.
 @MainActor

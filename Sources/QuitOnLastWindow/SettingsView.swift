@@ -1,5 +1,5 @@
 import AppKit
-import LastWindowQuitCore
+import QuitOnLastWindowCore
 import SwiftUI
 import UniformTypeIdentifiers
 
@@ -35,7 +35,7 @@ private struct PermissionBanner: View {
                 .font(.title2)
             VStack(alignment: .leading, spacing: 4) {
                 Text("Accessibility access required").font(.headline)
-                Text("LastWindowQuit needs Accessibility access to see when windows close. Enable it in System Settings › Privacy & Security › Accessibility.")
+                Text("QuitOnLastWindow needs Accessibility access to see when windows close. Enable it in System Settings › Privacy & Security › Accessibility.")
                     .font(.callout)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -168,7 +168,7 @@ private struct GeneralTab: View {
 
     var body: some View {
         Form {
-            Toggle("Enable LastWindowQuit", isOn: $settings.isEnabled)
+            Toggle("Enable QuitOnLastWindow", isOn: $settings.isEnabled)
 
             Toggle("Launch at login", isOn: Binding(
                 get: { settings.launchAtLogin },

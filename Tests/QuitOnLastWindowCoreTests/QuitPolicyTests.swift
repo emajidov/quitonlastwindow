@@ -1,5 +1,5 @@
 import Testing
-@testable import LastWindowQuitCore
+@testable import QuitOnLastWindowCore
 
 private let textEdit = AppSnapshot(bundleIdentifier: "com.apple.TextEdit")
 
